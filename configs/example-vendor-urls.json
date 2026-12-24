@@ -1,0 +1,14 @@
+{
+  "name": "example-vendor-urls",
+  "label": "vendor-body-mined",
+  "label_color": "#1e88e5",
+  "xtm2_url": "${XTM2_URL}",
+  "xtm2_token": "${XTM2_TOKEN}",
+  "batch_size": 10,
+  "body_max_chars": 16000,
+  "source": {
+    "type": "url_list",
+    "urls_file": "./configs/example-vendor-urls.csv",
+    "body_method": "url"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "deepdarkcti",
+  "label": "deepdarkcti",
+  "label_color": "#6d4c41",
+  "xtm2_url": "${XTM2_URL}",
+  "xtm2_token": "${XTM2_TOKEN}",
+  "batch_size": 1,
+  "body_max_chars": 20000,
+  "source": {
+    "type": "deepdarkcti_md",
+    "dir": "./sources_data/deepdarkCTI",
+    "rows_per_chunk": 50
+  },
+  "extract_hint": "This body is rows of a fastfire/deepdarkCTI dark-web CATALOG (public OSINT). The first line names the FILE (ransomware_gang / forum / markets / telegram_threat_actors / telegram_infostealer / discord / twitter_threat_actors / maas / rat / exploits / phishing / cve_most_exploited / etc.). Each row is: Name (often a markdown [label](URL)) | Status (ONLINE/OFFLINE/EXPIRED/VALID) | optional extra columns (actor name, attack type, description). Model as follows: (1) The URL/site/channel is an Infrastructure entity (name = the listed label; put the full URL + the Status + the file category in the description; set fields.infrastructure_types e.g. ['hosting'] for leak/forum/market sites, ['unknown'] otherwise). NEVER fetch or visit the URL. (2) Only if the Name or a dedicated actor column is a GENUINE threat actor / ransomware gang / hacktivist crew, create a Threat-Actor-Group (or Intrusion-Set) for it and a relationship actor uses->Infrastructure (its site/leak-site/channel). For telegram_threat_actors/twitter_threat_actors the 'Threat Actor Name' column is the actor and the link is its channel-Infrastructure. (3) DO NOT invent an actor for rows that are research tools, monitoring aggregators, search engines, markets, or forums with no named operator (e.g. RansomLook, ransomware.live, Ransomfeed, RANSOM DB) \u2014 for those emit ONLY the Infrastructure. (4) If an 'attack type' column names a technique (DDoS, Ransomware, phishing), you may add an Attack-Pattern and actor uses->Attack-Pattern. (5) cve_most_exploited rows -> Vulnerability entities (mitre_id=CVE-...). Keep evidence short (the row). Skip empty/placeholder rows. Do not infer beyond the row."
+}

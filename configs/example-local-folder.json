@@ -1,0 +1,14 @@
+{
+  "name": "example-local-folder",
+  "label": "local-corpus-mined",
+  "label_color": "#43a047",
+  "xtm2_url": "${XTM2_URL}",
+  "xtm2_token": "${XTM2_TOKEN}",
+  "batch_size": 10,
+  "body_max_chars": 20000,
+  "source": {
+    "type": "local_files",
+    "dir": "./sources_data/folder",
+    "glob": "*.txt"
+  }
+}
